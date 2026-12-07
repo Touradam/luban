@@ -1,0 +1,59 @@
+/* ============================================================
+   LU BAN - dashboard.css
+   Interactive platform demo styles (Demos A-H)
+   Filled in progressively, one block per demo.
+   ============================================================ */
+
+/* ---------- Demo shell (tab rail + stage) ---------- */
+.demo-shell {
+  display: grid;
+  grid-template-columns: 218px 1fr;
+  gap: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-soft);
+}
+.demo-rail {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 12px;
+  background: var(--bg-inset);
+  border-right: 1px solid var(--border-soft);
+}
+.demo-tab {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem; font-weight: 500;
+  text-align: left;
+  transition: all 0.2s var(--ease);
+}
+.demo-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
+.demo-tab.active {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+.demo-tab .lucide { width: 16px; height: 16px; flex: none; }
+
+.demo-stage { min-height: 640px; background: var(--bg-primary); position: relative; }
+.demo-panel { display: none; height: 100%; animation: demoIn 0.4s var(--ease); }
+.demo-panel.active { display: block; }
+@keyframes demoIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .demo-shell { grid-template-columns: 1fr; }
+  .demo-rail {
+    flex-direction: row; overflow-x: auto;
+    border-right: 0; border-bottom: 1px solid var(--border-soft);
+    padding: 10px;
+  }
+  .demo-tab { white-space: nowrap; }
+}

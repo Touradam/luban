@@ -1,0 +1,66 @@
+/* ============================================================
+   LU BAN - presentation.css
+   Dual-mode section engine + presentation section visuals
+   ============================================================ */
+
+/* ============================================================
+   PART 1: SECTION ENGINE (both modes)
+   ============================================================ */
+
+.section { position: relative; }
+.section-inner {
+  position: relative;
+  width: min(1220px, 100%);
+  margin: 0 auto;
+  padding: 0 40px;
+  z-index: 2;
+}
+
+/* Blueprint grid backdrop */
+.section::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Exploration mode: stacked scroll ---------- */
+body.mode-explore .section {
+  min-height: 100vh;
+  padding: calc(var(--header-h) + 56px) 0 90px;
+  scroll-margin-top: var(--header-h);
+}
+body.mode-explore .section:nth-of-type(even) { background: var(--bg-secondary); }
+
+/* ---------- Presentation mode: full-screen fixed sections ---------- */
+body.mode-presentation { overflow: hidden; }
+body.mode-presentation .section {
+  position: fixed;
+  inset: 0;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 48px 0 70px;
+  opacity: 0;
+  transform: translateY(24px) scale(0.995);
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+body.mode-presentation .section.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+body.mode-presentation .section:nth-of-type(even) { background: var(--bg-secondary); }
+
+@media (max-width: 720px) {
+  .section-inner { padding: 0 20px; }
+  body.mode-explore .section { padding: calc(var(--header-h) + 34px) 0 60px; }
+}
