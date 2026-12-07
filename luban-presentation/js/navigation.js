@@ -330,6 +330,14 @@
   }
 
   /* ---------- Keyboard ---------- */
+  var lastKeyNav = 0;
+  function navThrottled() {
+    var now = Date.now();
+    if (now - lastKeyNav < 220) return true;
+    lastKeyNav = now;
+    return false;
+  }
+
   function onKeydown(e) {
     var t = e.target;
     var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
@@ -348,9 +356,9 @@
 
     switch (e.key) {
       case "ArrowRight": case "ArrowDown": case "PageDown": case " ":
-        e.preventDefault(); next(); break;
+        e.preventDefault(); if (!navThrottled()) next(); break;
       case "ArrowLeft": case "ArrowUp": case "PageUp":
-        e.preventDefault(); prev(); break;
+        e.preventDefault(); if (!navThrottled()) prev(); break;
       case "Home":
         e.preventDefault(); goTo(0); break;
       case "End":
