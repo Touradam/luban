@@ -1,0 +1,15 @@
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor and tooling
+.vscode/
+.idea/
+.cursor/
+
+# Local archive (not part of the project)
+Archive/
+
+# Empty asset placeholder dir (unused for now)
+luban-presentation/assets/images/
