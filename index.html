@@ -845,7 +845,77 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-dashboard" data-demo-panel="dashboard" role="tabpanel">
-            <!-- @demo:dashboard -->
+            <div class="dash-app">
+              <div class="experts-topbar">
+                <div>
+                  <p class="feas-title">Project Dashboard</p>
+                  <p class="feas-sub"><span class="status-dot"></span>Portable Solar Water Purification System, project LB-2026-017</p>
+                </div>
+                <span class="syn-tag"><i data-lucide="info"></i>One project, synthetic data throughout</span>
+              </div>
+
+              <div class="dash-top">
+                <div class="dash-card ring-card">
+                  <div class="ring-wrap">
+                    <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Project progress 42 percent">
+                      <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                      <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <div class="ring-center"><strong id="ring-value">0%</strong><span>complete</span></div>
+                  </div>
+                  <div class="ring-meta">
+                    <span class="badge badge-gold" id="dash-stage-badge">Engineering Design</span>
+                    <p class="ring-line"><i data-lucide="flag"></i>Next milestone: <strong>Prototype Manufacturing</strong></p>
+                    <p class="ring-line"><i data-lucide="calendar"></i><span id="dash-week">Week 5 of 8</span></p>
+                  </div>
+                </div>
+
+                <div class="dash-card">
+                  <p class="dash-card-title"><i data-lucide="wallet"></i>Budget</p>
+                  <div class="donut-wrap">
+                    <canvas id="dash-donut" aria-label="Budget breakdown chart"></canvas>
+                    <div class="donut-center"><strong id="dash-budget">$3,200</strong><span>budget</span></div>
+                  </div>
+                  <div class="donut-legend" id="donut-legend"></div>
+                </div>
+
+                <div class="dash-card">
+                  <p class="dash-card-title"><i data-lucide="trending-up"></i>Weekly spend</p>
+                  <div class="spend-wrap">
+                    <canvas id="dash-spend" aria-label="Weekly spend chart"></canvas>
+                  </div>
+                  <p class="dash-card-foot" id="dash-spend-total">5-week total $1,150</p>
+                </div>
+              </div>
+
+              <div class="dash-card stages-card">
+                <p class="dash-card-title"><i data-lucide="milestone"></i>Journey stage</p>
+                <div class="dash-stages" id="dash-stages"></div>
+              </div>
+
+              <div class="dash-bottom">
+                <div class="dash-card">
+                  <p class="dash-card-title"><i data-lucide="users"></i>Project team<span class="dash-count" id="dash-team-count"></span></p>
+                  <div class="dash-team" id="dash-team"></div>
+                  <button class="btn btn-ghost btn-sm dash-link" type="button" id="dash-team-link"><i data-lucide="user-plus"></i>Manage via Expert Network</button>
+                </div>
+
+                <div class="dash-card">
+                  <p class="dash-card-title"><i data-lucide="factory"></i>Manufacturing</p>
+                  <div class="dash-mfr" id="dash-mfr"></div>
+                </div>
+
+                <div class="dash-card">
+                  <p class="dash-card-title"><i data-lucide="stamp"></i>Pending approvals<span class="dash-count" id="dash-appr-count"></span></p>
+                  <div class="dash-approvals" id="dash-approvals"></div>
+                </div>
+              </div>
+
+              <div class="dash-card activity-card">
+                <p class="dash-card-title"><i data-lucide="activity"></i>Recent activity</p>
+                <div class="dash-activity" id="dash-activity"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
