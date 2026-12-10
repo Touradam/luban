@@ -467,7 +467,98 @@
 
         <div class="demo-stage">
           <div class="demo-panel" id="demo-chat" data-demo-panel="chat" role="tabpanel">
-            <!-- @demo:chat -->
+            <div class="chat-app">
+              <aside class="chat-sidebar">
+                <div class="chat-side-brand">
+                  <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="40" height="40" rx="9" stroke="#D6A85F" stroke-width="2.5"/>
+                    <path d="M15 13v20h20" stroke="#D6A85F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15 25h10" stroke="#43B5A0" stroke-width="3.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Lu Ban AI</span>
+                </div>
+                <button class="btn btn-primary btn-sm block" type="button" id="chat-new-project"><i data-lucide="plus"></i>New Project</button>
+                <nav class="chat-nav" aria-label="Assistant navigation">
+                  <button class="chat-nav-item active" type="button"><i data-lucide="message-square"></i>Chats</button>
+                  <button class="chat-nav-item" type="button"><i data-lucide="folder-open"></i>Projects</button>
+                  <button class="chat-nav-item" type="button"><i data-lucide="layout-template"></i>Templates</button>
+                  <button class="chat-nav-item" type="button"><i data-lucide="settings"></i>Settings</button>
+                </nav>
+                <p class="chat-side-label">Recent projects</p>
+                <div class="chat-projects">
+                  <button class="chat-project active" type="button">
+                    <i data-lucide="droplets"></i>
+                    <span class="chat-project-name">Solar Water Purifier</span>
+                    <span class="badge badge-teal">Current</span>
+                  </button>
+                  <button class="chat-project" type="button">
+                    <i data-lucide="hexagon"></i>
+                    <span class="chat-project-name">Smart Beehive Monitor</span>
+                  </button>
+                  <button class="chat-project" type="button">
+                    <i data-lucide="sprout"></i>
+                    <span class="chat-project-name">Greenhouse Controller</span>
+                  </button>
+                </div>
+                <div class="chat-user">
+                  <span class="avatar sm">AR</span>
+                  <div class="chat-user-meta">
+                    <p class="chat-user-name">Alex Rivera</p>
+                    <p class="chat-user-plan">Innovator plan</p>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="chat-main">
+                <div class="chat-topbar">
+                  <div>
+                    <p class="chat-title">New Product Consultation</p>
+                    <p class="chat-sub"><span class="status-dot"></span>Lu Ban AI, product development assistant</p>
+                  </div>
+                  <span class="syn-tag"><i data-lucide="info"></i>Synthetic demo data</span>
+                </div>
+
+                <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+                <div class="chat-suggests" id="chat-suggests"></div>
+
+                <form class="chat-inputbar" id="chat-form" autocomplete="off">
+                  <div class="chat-attach-wrap">
+                    <button type="button" class="chat-icon-btn" id="chat-attach" aria-label="Attach a file"><i data-lucide="paperclip"></i></button>
+                    <div class="attach-menu" id="attach-menu">
+                      <button type="button" data-attach="concept-sketch.png"><i data-lucide="image"></i>Upload sketch</button>
+                      <button type="button" data-attach="enclosure-draft.step"><i data-lucide="box"></i>Upload CAD file</button>
+                      <button type="button" data-attach="requirements.pdf"><i data-lucide="file-text"></i>Upload document</button>
+                    </div>
+                  </div>
+                  <input class="chat-input" id="chat-input" type="text" placeholder="Describe your idea, or ask a question..." aria-label="Message Lu Ban AI">
+                  <button type="submit" class="chat-send" aria-label="Send message"><i data-lucide="send"></i></button>
+                </form>
+              </div>
+
+              <aside class="chat-summary">
+                <div class="chat-summary-head">
+                  <p class="chat-summary-title">Project Summary</p>
+                  <span class="badge badge-muted" id="chat-progress-badge">0 / 5</span>
+                </div>
+                <p class="chat-summary-sub">Requirements captured during this conversation.</p>
+                <div class="meter summary-meter"><span id="chat-progress-fill"></span></div>
+                <dl class="summary-list" id="chat-summary-list">
+                  <div class="summary-row"><dt>Product</dt><dd data-field="product">Pending</dd></div>
+                  <div class="summary-row"><dt>Capacity</dt><dd data-field="capacity">Pending</dd></div>
+                  <div class="summary-row"><dt>Power</dt><dd data-field="power">Pending</dd></div>
+                  <div class="summary-row"><dt>Water source</dt><dd data-field="source">Pending</dd></div>
+                  <div class="summary-row"><dt>Contaminants</dt><dd data-field="contaminants">Pending</dd></div>
+                  <div class="summary-row"><dt>Battery</dt><dd data-field="battery">Pending</dd></div>
+                  <div class="summary-row"><dt>Budget</dt><dd data-field="budget">Pending</dd></div>
+                  <div class="summary-row"><dt>Environment</dt><dd data-field="environment">Pending</dd></div>
+                </dl>
+                <div class="chat-summary-cta hidden" id="chat-feas-cta">
+                  <p class="chat-summary-note">Context complete. Lu Ban AI can now draft your feasibility assessment.</p>
+                  <button class="btn btn-primary btn-sm block" type="button" data-goto="platform:feasibility"><i data-lucide="clipboard-check"></i>Generate Feasibility Report</button>
+                </div>
+              </aside>
+            </div>
           </div>
           <div class="demo-panel" id="demo-feasibility" data-demo-panel="feasibility" role="tabpanel">
             <!-- @demo:feasibility -->
