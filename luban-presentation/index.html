@@ -561,7 +561,51 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-feasibility" data-demo-panel="feasibility" role="tabpanel">
-            <!-- @demo:feasibility -->
+            <div class="feas-app">
+              <div class="feas-topbar">
+                <div>
+                  <p class="feas-title">Feasibility Assessment</p>
+                  <p class="feas-sub"><span class="status-dot"></span><span id="feas-project-name"></span>, drafted by Lu Ban AI</p>
+                </div>
+                <span class="syn-tag"><i data-lucide="info"></i>Illustrative synthetic data</span>
+              </div>
+
+              <div class="feas-overview" id="feas-overview"></div>
+
+              <div class="feas-grid">
+                <div class="feas-col">
+                  <section class="feas-card">
+                    <p class="feas-card-title"><i data-lucide="gauge"></i>Assessment Scores</p>
+                    <div class="feas-scores" id="feas-scores"></div>
+                    <p class="synthetic-note"><i data-lucide="info"></i>Scores are illustrative AI estimates generated for this demonstration.</p>
+                  </section>
+
+                  <section class="feas-card">
+                    <p class="feas-card-title"><i data-lucide="users"></i>Required Specialists</p>
+                    <div class="feas-specialists" id="feas-specialists"></div>
+                  </section>
+                </div>
+
+                <section class="feas-card feas-radar-card">
+                  <p class="feas-card-title"><i data-lucide="radar"></i>Engineering Effort by Discipline</p>
+                  <div class="feas-radar"><canvas id="feas-radar-canvas" aria-label="Radar chart of engineering effort by discipline"></canvas></div>
+                  <p class="feas-radar-note">Relative share of engineering effort, illustrative index</p>
+                </section>
+              </div>
+
+              <section class="feas-card feas-roadmap-card">
+                <p class="feas-card-title"><i data-lucide="milestone"></i>Development Roadmap</p>
+                <div class="feas-roadmap" id="feas-roadmap"></div>
+              </section>
+
+              <div class="feas-actions">
+                <p class="feas-actions-note">Next: shape the concept in 3D, then bring specialists onto the project.</p>
+                <div class="feas-actions-btns">
+                  <button class="btn btn-ghost" type="button" data-goto="platform:experts"><i data-lucide="users"></i>Meet the Specialists</button>
+                  <button class="btn btn-primary" type="button" data-goto="platform:studio"><i data-lucide="box"></i>Open Design Studio</button>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="demo-panel" id="demo-studio" data-demo-panel="studio" role="tabpanel">
             <!-- @demo:studio -->

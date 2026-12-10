@@ -290,3 +290,151 @@
   .chat-app { grid-template-columns: minmax(0, 1fr); height: clamp(480px, calc(100vh - 300px), 680px); }
   .chat-sidebar { display: none; }
 }
+
+/* ============================================================
+   DEMO B: FEASIBILITY ASSESSMENT
+   ============================================================ */
+.feas-app {
+  height: clamp(520px, calc(100vh - 340px), 760px);
+  min-height: 500px;
+  overflow-y: auto;
+  padding: 20px 22px 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.feas-topbar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.feas-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+.feas-sub {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;
+}
+
+/* ---- Overview stat cards ---- */
+.feas-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+}
+.feas-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-s);
+  padding: 12px 13px;
+}
+.feas-stat-label {
+  font-size: 0.66rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+.feas-stat-value {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 0.98rem;
+  margin-top: 5px;
+}
+.feas-stat.tone-teal .feas-stat-value { color: #7FD8C6; }
+.feas-stat.tone-gold .feas-stat-value { color: var(--accent-strong); }
+
+/* ---- Main grid ---- */
+.feas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.feas-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.feas-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  min-width: 0;
+}
+.feas-card-title {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.88rem; font-weight: 600;
+  margin-bottom: 13px;
+}
+.feas-card-title .lucide { width: 15px; height: 15px; color: var(--accent); flex: none; }
+
+/* ---- Score meters ---- */
+.feas-scores { display: flex; flex-direction: column; gap: 13px; }
+.feas-score-pct { color: var(--text-primary); font-weight: 600; }
+
+/* ---- Specialist cards ---- */
+.feas-specialists { display: flex; flex-direction: column; gap: 9px; }
+.feas-spec {
+  display: flex; align-items: center; gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-s);
+  color: inherit; font: inherit; text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.feas-spec:hover { border-color: var(--accent-2-line); background: rgba(67, 181, 160, 0.06); }
+.feas-spec-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.feas-spec-role { font-weight: 600; font-size: 0.86rem; }
+.feas-spec-focus {
+  font-size: 0.75rem; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.feas-spec .badge { flex: none; }
+
+/* ---- Radar ---- */
+.feas-radar-card { display: flex; flex-direction: column; }
+.feas-radar { position: relative; height: 300px; flex: 1; min-height: 0; }
+.feas-radar-note { font-size: 0.74rem; color: var(--text-muted); text-align: center; margin-top: 10px; }
+
+/* ---- Roadmap stepper ---- */
+.feas-roadmap {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.feas-step {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  text-align: center;
+  padding: 0 10px 4px;
+}
+.feas-step::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(-50% + 18px);
+  right: calc(50% + 18px);
+  height: 2px;
+  background: var(--border);
+}
+.feas-step:first-child::before { display: none; }
+.feas-step-num {
+  position: relative; z-index: 1;
+  width: 28px; height: 28px; flex: none;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-strong);
+  font-weight: 600; font-size: 0.8rem;
+}
+.feas-step-name { font-weight: 600; font-size: 0.82rem; }
+.feas-step-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ---- Actions ---- */
+.feas-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+  padding: 2px 2px 6px;
+}
+.feas-actions-note { font-size: 0.8rem; color: var(--text-muted); }
+.feas-actions-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .feas-grid { grid-template-columns: minmax(0, 1fr); }
+}
