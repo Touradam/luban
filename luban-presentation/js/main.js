@@ -109,10 +109,19 @@ window.LuBan = window.LuBan || {};
 
   LuBan.runDemoInit = function (name) {
     if (!LuBan.demoReady[name] && typeof LuBan.demoInit[name] === "function") {
-      LuBan.demoReady[name] = true;
-      LuBan.demoInit[name]();
+      try {
+        LuBan.demoInit[name]();
+        LuBan.demoReady[name] = true;
+      } catch (err) {
+        /* Leave unready so the next activation retries. */
+        if (window.console && console.warn) console.warn("Demo init failed:", name, err);
+      }
     }
-    if (typeof LuBan.onDemoShow[name] === "function") LuBan.onDemoShow[name]();
+    if (typeof LuBan.onDemoShow[name] === "function") {
+      try { LuBan.onDemoShow[name](); } catch (err2) {
+        if (window.console && console.warn) console.warn("Demo show failed:", name, err2);
+      }
+    }
   };
 
   /* ---------- Reveal on scroll (exploration mode) ---------- */

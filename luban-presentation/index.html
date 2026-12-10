@@ -608,7 +608,56 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-studio" data-demo-panel="studio" role="tabpanel">
-            <!-- @demo:studio -->
+            <div class="studio-app">
+              <aside class="studio-left">
+                <p class="studio-panel-title"><i data-lucide="layers"></i>Components</p>
+                <div class="studio-tree" id="studio-tree"></div>
+                <div class="studio-left-foot">
+                  <p class="studio-panel-title"><i data-lucide="sliders-horizontal"></i>View</p>
+                  <button class="studio-view-btn" type="button" id="studio-explode"><i data-lucide="expand"></i><span>Exploded view</span></button>
+                  <button class="studio-view-btn" type="button" id="studio-reset-cam"><i data-lucide="video"></i><span>Reset camera</span></button>
+                  <button class="studio-view-btn" type="button" id="studio-reset"><i data-lucide="rotate-ccw"></i><span>Reset design</span></button>
+                </div>
+              </aside>
+
+              <div class="studio-center">
+                <div class="studio-topbar">
+                  <div>
+                    <p class="studio-title">Design Studio</p>
+                    <p class="studio-sub"><span class="status-dot"></span>Concept model, generated from the AI consultation</p>
+                  </div>
+                  <div class="studio-topbar-right">
+                    <span class="badge badge-muted" id="studio-material-badge">Aluminum enclosure</span>
+                    <span class="syn-tag"><i data-lucide="info"></i>Synthetic concept model</span>
+                  </div>
+                </div>
+                <div class="studio-viewport" id="studio-viewport">
+                  <canvas id="studio-canvas" aria-label="Interactive 3D model of the solar water purifier concept"></canvas>
+                  <div class="studio-hint" id="studio-hint"><i data-lucide="mouse"></i>Drag to rotate, scroll to zoom, double-click to reset</div>
+                  <div class="studio-fallback hidden" id="studio-fallback">
+                    <i data-lucide="box"></i>
+                    <p>The 3D engine could not start in this browser. The concept model is unavailable, but all other demonstrations work offline.</p>
+                  </div>
+                </div>
+                <div class="studio-dims">
+                  <div class="studio-dim"><span>Width</span><strong id="dim-w">220 mm</strong></div>
+                  <div class="studio-dim"><span>Depth</span><strong id="dim-d">110 mm</strong></div>
+                  <div class="studio-dim"><span>Height</span><strong id="dim-h">150 mm</strong></div>
+                  <div class="studio-dim"><span>Scale</span><strong id="dim-scale">100%</strong></div>
+                  <button class="btn btn-outline btn-sm studio-bom-btn" type="button" data-goto="platform:bom"><i data-lucide="list-checks"></i>Generate BOM</button>
+                </div>
+              </div>
+
+              <aside class="studio-right">
+                <p class="studio-panel-title"><i data-lucide="sparkles"></i>Design Copilot</p>
+                <div class="studio-ai-log" id="studio-ai-log" aria-live="polite"></div>
+                <div class="studio-ai-chips" id="studio-ai-chips"></div>
+                <form class="studio-ai-form" id="studio-ai-form" autocomplete="off">
+                  <input class="chat-input" id="studio-ai-input" type="text" placeholder="Try: make it 20% smaller..." aria-label="Message the design copilot">
+                  <button type="submit" class="chat-send" aria-label="Send design command"><i data-lucide="send"></i></button>
+                </form>
+              </aside>
+            </div>
           </div>
           <div class="demo-panel" id="demo-experts" data-demo-panel="experts" role="tabpanel">
             <!-- @demo:experts -->
