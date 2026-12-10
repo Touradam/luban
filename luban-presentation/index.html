@@ -660,7 +660,37 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-experts" data-demo-panel="experts" role="tabpanel">
-            <!-- @demo:experts -->
+            <div class="experts-app">
+              <div class="experts-topbar">
+                <div>
+                  <p class="feas-title">Expert Network</p>
+                  <p class="feas-sub"><span class="status-dot"></span>Vetted engineers and scientists matched to the purifier project</p>
+                </div>
+                <span class="syn-tag"><i data-lucide="info"></i>Fictional profiles, synthetic data</span>
+              </div>
+
+              <div class="experts-team">
+                <span class="experts-team-label"><i data-lucide="briefcase"></i>Project team</span>
+                <div class="experts-team-list" id="experts-team-list"></div>
+                <span class="experts-team-count" id="experts-team-count"></span>
+              </div>
+
+              <div class="experts-controls">
+                <div class="experts-search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="experts-search" placeholder="Search by name, skill or location..." aria-label="Search experts">
+                </div>
+                <div class="experts-chips" id="experts-chips"></div>
+                <select class="select experts-avail" id="experts-avail" aria-label="Filter by availability">
+                  <option value="">Any availability</option>
+                  <option value="Available">Available now</option>
+                  <option value="Busy">Busy</option>
+                </select>
+              </div>
+
+              <div class="experts-grid" id="experts-grid"></div>
+              <p class="experts-empty hidden" id="experts-empty">No experts match these filters. Try widening the search.</p>
+            </div>
           </div>
           <div class="demo-panel" id="demo-manufacturers" data-demo-panel="manufacturers" role="tabpanel">
             <!-- @demo:manufacturers -->
