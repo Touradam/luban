@@ -428,4 +428,241 @@
       throw err; /* stay unready so a later activation can retry */
     }
   };
+
+  /* ============================================================
+     INTERACTIONS: component tree, view buttons, design copilot
+     ============================================================ */
+  var TREE_DEFS = [
+    { key: "enclosure", name: "Enclosure", icon: "box" },
+    { key: "solar", name: "Solar panel", icon: "sun" },
+    { key: "ports", name: "Inlet / outlet ports", icon: "arrow-left-right" },
+    { key: "door", name: "Filter door", icon: "door-closed" },
+    { key: "screen", name: "Control screen", icon: "monitor" },
+    { key: "internals", name: "Internal components", icon: "cog" }
+  ];
+  var treeItems = {}; /* key -> { row, btn } */
+
+  var RECOS = {
+    abs: "ABS enclosure: injection molding becomes economical above roughly 500 units. For prototypes, CNC machining or SLS 3D printing. Add 1-2 degrees of draft for molding.",
+    aluminum: "Aluminum enclosure: sheet-metal bending with powder coating suits small batches, CNC milling for one-off prototypes. Anodizing recommended for outdoor exposure."
+  };
+
+  function logEl() { return el("#studio-ai-log"); }
+
+  function scrollLog() {
+    var log = logEl();
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function addMsg(role, html) {
+    var msg = document.createElement("div");
+    msg.className = "studio-msg " + role;
+    if (role === "user") msg.textContent = html;
+    else msg.innerHTML = html;
+    logEl().appendChild(msg);
+    scrollLog();
+    return msg;
+  }
+
+  function addReco(text) {
+    var reco = document.createElement("div");
+    reco.className = "studio-reco";
+    var strong = document.createElement("strong");
+    strong.textContent = "Manufacturing recommendation";
+    reco.appendChild(strong);
+    reco.appendChild(document.createTextNode(text));
+    logEl().appendChild(reco);
+    scrollLog();
+  }
+
+  function dimsText() {
+    var s = state.scale;
+    return Math.round(BASE.w * s) + " x " + Math.round(BASE.d * s) + " x " + Math.round(BASE.h * s) + " mm";
+  }
+
+  /* ---------- Component tree ---------- */
+  function setEye(key, visible) {
+    var item = treeItems[key];
+    if (!item) return;
+    item.row.classList.toggle("off", !visible);
+    item.btn.innerHTML = '<i data-lucide="' + (visible ? "eye" : "eye-off") + '"></i>';
+    item.btn.setAttribute("aria-label", (visible ? "Hide " : "Show ") + item.name);
+  }
+
+  function syncTree() {
+    TREE_DEFS.forEach(function (def) {
+      setEye(def.key, state.visibility[def.key]);
+    });
+    LuBan.refreshIcons();
+  }
+
+  function buildTree() {
+    var wrap = el("#studio-tree");
+    wrap.innerHTML = "";
+    TREE_DEFS.forEach(function (def) {
+      var row = document.createElement("div");
+      row.className = "studio-tree-item";
+      var icon = document.createElement("i");
+      icon.setAttribute("data-lucide", def.icon);
+      var name = document.createElement("span");
+      name.className = "studio-tree-name";
+      name.textContent = def.name;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "studio-tree-eye";
+      btn.addEventListener("click", function () {
+        var next = !state.visibility[def.key];
+        LuBan.studio.setVisibility(def.key, next);
+        setEye(def.key, next);
+        LuBan.refreshIcons();
+      });
+      row.appendChild(icon);
+      row.appendChild(name);
+      row.appendChild(btn);
+      wrap.appendChild(row);
+      treeItems[def.key] = { row: row, btn: btn, name: def.name };
+    });
+    syncTree();
+  }
+
+  /* ---------- Copilot command parser ---------- */
+  function applyMaterialCmd(name) {
+    LuBan.studio.setMaterial(name);
+    var label = name === "abs" ? "ABS plastic" : "brushed aluminum";
+    addMsg("ai", "Done. The enclosure is now <strong>" + label + "</strong>. The model updates in place, drag it to inspect the finish.");
+    addReco(RECOS[name]);
+  }
+
+  function applyScaleCmd(factor, note) {
+    var prev = state.scale;
+    LuBan.studio.setScale(factor);
+    var pct = Math.round(state.scale * 100);
+    addMsg("ai", "Enclosure scaled to <strong>" + pct + "%</strong>. Overall dimensions are now <strong>" + dimsText() + "</strong>." + (note ? " " + note : ""));
+    if (state.scale <= 0.75 && prev > 0.75) {
+      addReco("At this size the standard UV lamp no longer fits. A compact 6 W UV module is suggested; the BOM would be updated accordingly.");
+    }
+  }
+
+  function handleCommand(raw) {
+    var text = raw.toLowerCase();
+    addMsg("user", raw);
+
+    var pctSmaller = text.match(/(\d+)\s*%\s*(smaller|reduction|less)/);
+    var pctLarger = text.match(/(\d+)\s*%\s*(larger|bigger|more)/);
+
+    if (/\breset\b/.test(text)) {
+      LuBan.studio.reset();
+      syncTree();
+      addMsg("ai", "Design restored to the baseline concept: brushed aluminum enclosure at <strong>" + dimsText() + "</strong>, fully assembled.");
+      return;
+    }
+    if (pctSmaller) {
+      applyScaleCmd(state.scale * (1 - parseInt(pctSmaller[1], 10) / 100), "Internals and mounting points adjust proportionally.");
+      return;
+    }
+    if (pctLarger) {
+      applyScaleCmd(state.scale * (1 + parseInt(pctLarger[1], 10) / 100), "Internals and mounting points adjust proportionally.");
+      return;
+    }
+    if (/smaller|shrink|reduce/.test(text)) {
+      applyScaleCmd(state.scale * 0.8, "Applied a standard 20% reduction.");
+      return;
+    }
+    if (/larger|bigger|increase|grow/.test(text)) {
+      applyScaleCmd(state.scale * 1.15, "Applied a 15% increase.");
+      return;
+    }
+    if (/abs|plastic|polymer/.test(text)) {
+      applyMaterialCmd("abs");
+      return;
+    }
+    if (/aluminum|aluminium|metal/.test(text)) {
+      applyMaterialCmd("aluminum");
+      return;
+    }
+    if (/explod/.test(text)) {
+      LuBan.studio.setExploded(true);
+      addMsg("ai", "Exploded view engaged. Every module separates along its assembly axis so you can see how the unit comes apart.");
+      return;
+    }
+    if (/assembl|collapse|together|put back/.test(text)) {
+      LuBan.studio.setExploded(false);
+      addMsg("ai", "Reassembled. The concept is back to its production arrangement.");
+      return;
+    }
+    if (/hide\s+(internal|inside)/.test(text)) {
+      LuBan.studio.setVisibility("internals", false);
+      syncTree();
+      addMsg("ai", "Internal components hidden.");
+      return;
+    }
+    if (/internal|inside|internals|uv|pump|battery/.test(text)) {
+      LuBan.studio.setVisibility("internals", true);
+      syncTree();
+      addMsg("ai", "Internal components revealed: <strong>UV sterilization tube</strong>, <strong>DC pump</strong>, <strong>battery pack</strong> and <strong>filter cartridge</strong>. Try the exploded view to see how they fit together.");
+      return;
+    }
+    if (/solar/.test(text)) {
+      var nextSolar = !state.visibility.solar;
+      LuBan.studio.setVisibility("solar", nextSolar);
+      syncTree();
+      addMsg("ai", nextSolar ? "Solar panel restored on the top rail." : "Solar panel hidden. The mounting rails remain part of the enclosure.");
+      return;
+    }
+    if (/dimension|size|how big|measure/.test(text)) {
+      addMsg("ai", "Current overall dimensions: <strong>" + dimsText() + "</strong> (scale " + Math.round(state.scale * 100) + "%). Ask me to make it smaller or larger.");
+      return;
+    }
+    addMsg("ai", "I can adjust this concept in a few ways: change <strong>materials</strong> (aluminum or ABS), <strong>scale</strong> (\"make it 20% smaller\"), show <strong>internal components</strong>, or switch to an <strong>exploded view</strong>. The suggestions below are good starting points.");
+  }
+
+  /* ---------- Wire everything ---------- */
+  LuBan.studioInteractions = function () {
+    buildTree();
+
+    el("#studio-explode").addEventListener("click", function () {
+      var next = !state.exploded;
+      LuBan.studio.setExploded(next);
+      addMsg("ai", next
+        ? "Exploded view engaged. Every module separates along its assembly axis."
+        : "Reassembled. The concept is back to its production arrangement.");
+    });
+
+    el("#studio-reset").addEventListener("click", function () {
+      LuBan.studio.reset();
+      syncTree();
+      addMsg("ai", "Design restored to the baseline concept: brushed aluminum enclosure at <strong>" + dimsText() + "</strong>, fully assembled.");
+    });
+
+    /* Suggestion chips */
+    var chips = [
+      "Make it 20% smaller",
+      "Switch to ABS plastic",
+      "Show internal components",
+      "Exploded view",
+      "Reset design"
+    ];
+    var chipWrap = el("#studio-ai-chips");
+    chips.forEach(function (label) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.textContent = label;
+      chip.addEventListener("click", function () { handleCommand(label); });
+      chipWrap.appendChild(chip);
+    });
+
+    /* Free-form commands */
+    el("#studio-ai-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = el("#studio-ai-input");
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleCommand(text);
+    });
+
+    addMsg("ai", "I drafted this concept from your consultation: a <strong>" + dimsText() + "</strong> enclosure with a top-mounted solar array, front filter access and a sealed control display. Ask me to change materials, resize it, or explore what is inside.");
+    LuBan.refreshIcons();
+  };
 })();
