@@ -473,3 +473,240 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   PART 8: SECTION 07 - BUSINESS MODEL
+   ============================================================ */
+.biz-streams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.biz-stream {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 17px 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.biz-stream:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+.biz-stream-icon {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 11px;
+  margin-bottom: 3px;
+}
+.biz-stream-icon .lucide { width: 18px; height: 18px; color: var(--accent-strong); }
+.biz-stream-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.biz-stream-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+.biz-stream-tags { display: flex; gap: 7px; align-items: center; }
+
+.biz-chart {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-l);
+  padding: 19px 21px;
+}
+.biz-chart-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.biz-chart-wrap { position: relative; height: 300px; }
+.chart-missing { display: flex; align-items: center; justify-content: center; }
+.chart-missing::after { content: "Chart library unavailable."; font-size: 0.8rem; color: var(--text-muted); }
+.chart-missing canvas { display: none; }
+.biz-chart .synthetic-note { margin-top: 10px; }
+
+/* ============================================================
+   PART 9: SECTION 08 - COMPETITIVE POSITIONING
+   ============================================================ */
+.comp-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-l);
+  overflow-x: auto;
+}
+.comp-table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.86rem; }
+.comp-table th {
+  font-family: var(--font-display);
+  font-size: 0.8rem; font-weight: 600;
+  text-align: center;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+}
+.comp-table th:first-child { text-align: left; padding-left: 18px; }
+.comp-table th.comp-us {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+.comp-table td {
+  text-align: center;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+.comp-table td:first-child { text-align: left; padding-left: 18px; font-weight: 500; color: var(--text-primary); }
+.comp-table tbody tr:last-child td { border-bottom: 0; }
+.comp-table tbody tr:hover td { background: rgba(255, 255, 255, 0.015); }
+.comp-table tbody tr:hover td.comp-us { background: rgba(214, 168, 95, 0.10); }
+.comp-table td.comp-us {
+  background: rgba(214, 168, 95, 0.06);
+  box-shadow: inset 1px 0 0 var(--accent-line), inset -1px 0 0 var(--accent-line);
+}
+.comp-table td sup { color: var(--accent-strong); font-size: 0.7rem; margin-left: 2px; }
+.comp-yes, .comp-part, .comp-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+}
+.comp-yes { background: var(--accent-2-soft); border: 1px solid var(--accent-2-line); color: #7FD8C6; }
+.comp-yes .lucide { width: 12px; height: 12px; }
+.comp-part { background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent-strong); }
+.comp-part .lucide { width: 12px; height: 12px; }
+.comp-no { color: var(--text-muted); opacity: 0.5; }
+.comp-no .lucide { width: 13px; height: 13px; }
+.comp-legend {
+  display: flex; gap: 22px; flex-wrap: wrap;
+  margin-top: 13px;
+  font-size: 0.76rem; color: var(--text-muted);
+}
+.comp-legend-item { display: inline-flex; align-items: center; gap: 8px; }
+.comp-legend-item .comp-yes, .comp-legend-item .comp-part, .comp-legend-item .comp-no { width: 19px; height: 19px; }
+#competitive .synthetic-note { margin-top: 8px; }
+
+/* ============================================================
+   PART 10: SECTION 09 - ROADMAP
+   ============================================================ */
+.road {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.road-phase {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-l);
+  padding: 20px 21px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.road-phase:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+.road-phase-head { display: flex; gap: 14px; align-items: flex-start; }
+.road-phase-num {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  opacity: 0.85;
+}
+.road-phase-head h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.road-phase-tags { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.road-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.road-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.84rem; color: var(--text-secondary);
+  line-height: 1.5;
+}
+.road-list li::before {
+  content: "";
+  position: absolute; left: 2px; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.road-goal {
+  display: flex; align-items: flex-start; gap: 8px;
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 12px;
+  font-size: 0.78rem; color: var(--accent-strong);
+  line-height: 1.5;
+}
+.road-goal .lucide { width: 14px; height: 14px; flex: none; margin-top: 2px; }
+
+/* ============================================================
+   PART 11: SECTION 10 - VISION
+   ============================================================ */
+.vision-journey {
+  position: relative;
+  display: flex; justify-content: space-between;
+  margin: 10px 0 26px;
+  padding: 0 6px;
+}
+.vision-journey::before {
+  content: "";
+  position: absolute; top: 8px; left: 3%; right: 3%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--border), var(--accent), var(--accent-strong));
+}
+.vj-node {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+}
+.vj-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--bg-inset);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 5px var(--bg-primary);
+}
+.vj-node:first-child .vj-dot, .vj-node:last-child .vj-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg-primary), 0 0 18px rgba(214, 168, 95, 0.5);
+}
+.vj-label { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.vj-node:first-child .vj-label, .vj-node:last-child .vj-label { color: var(--accent-strong); font-weight: 600; }
+.vision-statement {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 34px;
+}
+.audience-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 17px 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.audience-card:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+.audience-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.audience-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+.vision-close { text-align: center; padding: 12px 0 6px; }
+.vision-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  margin-left: 0.32em; /* optically recenters letterspaced text */
+  background: linear-gradient(120deg, var(--accent-strong), var(--accent), #8A6A33);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vision-tagline { font-size: 0.95rem; color: var(--text-secondary); margin: 8px 0 20px; }
+.vision-end { font-size: 0.72rem; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .road, .audience-grid { grid-template-columns: minmax(0, 1fr); }
+  .vision-journey { flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .vision-journey::before { display: none; }
+}
