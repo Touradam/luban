@@ -693,7 +693,50 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-manufacturers" data-demo-panel="manufacturers" role="tabpanel">
-            <!-- @demo:manufacturers -->
+            <div class="factories-app">
+              <div class="experts-topbar">
+                <div>
+                  <p class="feas-title">Manufacturer Network</p>
+                  <p class="feas-sub"><span class="status-dot"></span>Curated, verified production partners, initially focused on China</p>
+                </div>
+                <span class="syn-tag"><i data-lucide="info"></i>Fictional companies, synthetic data</span>
+              </div>
+
+              <div class="experts-controls">
+                <div class="experts-search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="factories-search" placeholder="Search by name, city or capability..." aria-label="Search manufacturers">
+                </div>
+                <div class="experts-chips" id="factories-chips"></div>
+                <select class="select experts-avail" id="factories-region" aria-label="Filter by region">
+                  <option value="">All regions</option>
+                </select>
+              </div>
+
+              <div class="factories-main">
+                <div class="factories-list" id="factories-list"></div>
+
+                <aside class="factory-map">
+                  <p class="factory-map-title"><i data-lucide="map"></i>Network map<span>stylized, not to scale</span></p>
+                  <svg id="factory-map-svg" viewBox="0 0 100 100" role="img" aria-label="Stylized map of manufacturing partner locations in China">
+                    <path class="map-grid-line" d="M0 25 H100 M0 50 H100 M0 75 H100 M25 0 V100 M50 0 V100 M75 0 V100"/>
+                    <path class="map-land" d="M14 34 L22 22 L36 14 L52 10 L66 9 L78 13 L86 21 L88 30 L82 37 L79 44 L75 53 L70 61 L63 70 L56 76 L49 73 L41 70 L33 66 L24 61 L17 52 L13 43 Z"/>
+                  </svg>
+                  <p class="factory-map-legend"><span class="map-dot-sample"></span>Manufacturing partner, select a dot to locate its card</p>
+                </aside>
+              </div>
+
+              <p class="experts-empty hidden" id="factories-empty">No manufacturers match these filters. Try widening the search.</p>
+
+              <div class="compare-bar hidden" id="compare-bar">
+                <span class="compare-bar-text">Comparing <strong id="compare-count">0</strong> of 3 manufacturers</span>
+                <div class="compare-bar-names" id="compare-names"></div>
+                <div class="compare-bar-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" id="compare-clear">Clear</button>
+                  <button class="btn btn-primary btn-sm" type="button" id="compare-open"><i data-lucide="scale"></i>View comparison</button>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="demo-panel" id="demo-bom" data-demo-panel="bom" role="tabpanel">
             <!-- @demo:bom -->
