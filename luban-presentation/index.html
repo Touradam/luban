@@ -739,7 +739,68 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-bom" data-demo-panel="bom" role="tabpanel">
-            <!-- @demo:bom -->
+            <div class="bom-app">
+              <div class="experts-topbar">
+                <div>
+                  <p class="feas-title">Bill of Materials</p>
+                  <p class="feas-sub"><span class="status-dot"></span>Auto-generated from the purification system design, fully editable</p>
+                </div>
+                <div class="bom-head-right">
+                  <span class="syn-tag"><i data-lucide="info"></i>Illustrative costs, synthetic data</span>
+                  <button class="btn btn-outline btn-sm" type="button" id="bom-export"><i data-lucide="download"></i>Export CSV</button>
+                  <button class="btn btn-primary btn-sm" type="button" id="bom-add"><i data-lucide="plus"></i>Add component</button>
+                </div>
+              </div>
+
+              <div class="bom-stats">
+                <div class="bom-stat">
+                  <span class="bom-stat-label"><i data-lucide="banknote"></i>Total cost</span>
+                  <strong id="bom-total">$0</strong>
+                  <span class="bom-stat-sub">per prototype unit</span>
+                </div>
+                <div class="bom-stat">
+                  <span class="bom-stat-label"><i data-lucide="layers"></i>Components</span>
+                  <strong id="bom-count">0</strong>
+                  <span class="bom-stat-sub" id="bom-lines">0 line items</span>
+                </div>
+                <div class="bom-stat">
+                  <span class="bom-stat-label"><i data-lucide="hourglass"></i>Sourcing time</span>
+                  <strong id="bom-lead">0 days</strong>
+                  <span class="bom-stat-sub">longest component lead</span>
+                </div>
+                <div class="bom-stat">
+                  <span class="bom-stat-label"><i data-lucide="git-branch"></i>Revision</span>
+                  <strong id="bom-status">Generated</strong>
+                  <span class="bom-stat-sub"><button class="bom-reset hidden" type="button" id="bom-reset"><i data-lucide="rotate-ccw"></i>Reset to generated BOM</button></span>
+                </div>
+              </div>
+
+              <div class="bom-table-wrap">
+                <table class="bom-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th class="bom-num">Qty</th>
+                      <th class="bom-num">Unit cost</th>
+                      <th class="bom-num">Line total</th>
+                      <th>Availability</th>
+                      <th class="bom-num">Lead</th>
+                      <th class="bom-actions-col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bom-tbody"></tbody>
+                </table>
+                <p class="experts-empty hidden" id="bom-empty">The BOM is empty. Add a component or reset to the generated BOM.</p>
+              </div>
+
+              <p class="synthetic-note">Costs are illustrative estimates in USD for a single prototype unit, not supplier quotations.</p>
+
+              <div class="undo-bar hidden" id="bom-undo">
+                <i data-lucide="trash-2"></i>
+                <span id="bom-undo-text">Component removed</span>
+                <button class="btn btn-ghost btn-sm" type="button" id="bom-undo-btn"><i data-lucide="undo-2"></i>Undo</button>
+              </div>
+            </div>
           </div>
           <div class="demo-panel" id="demo-quotes" data-demo-panel="quotes" role="tabpanel">
             <!-- @demo:quotes -->
