@@ -35,6 +35,7 @@
       activateSection(0, { silent: true });
     }
     if (start.demo) LuBan.showDemo(start.demo);
+    else LuBan.showDemo("chat", { silent: true }); // default tab, no navigation jump
     updateProgress();
   });
 
@@ -287,13 +288,14 @@
   };
 
   /* ---------- Demo tab switching ---------- */
-  LuBan.showDemo = function (name) {
+  LuBan.showDemo = function (name, opts) {
+    var silent = opts && opts.silent;
     var platformIdx = sections.findIndex(function (s) { return s.id === "platform"; });
-    if (mode === "presentation" && currentIndex !== platformIdx) {
+    if (!silent && mode === "presentation" && currentIndex !== platformIdx) {
       activateSection(platformIdx, { silent: true });
       updateProgress();
       writeHash();
-    } else if (mode === "explore" && platformIdx > -1) {
+    } else if (!silent && mode === "explore" && platformIdx > -1) {
       var rect = sections[platformIdx].getBoundingClientRect();
       if (rect.top > window.innerHeight || rect.bottom < 0) scrollToSection(platformIdx);
     }
