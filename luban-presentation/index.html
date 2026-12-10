@@ -803,7 +803,46 @@
             </div>
           </div>
           <div class="demo-panel" id="demo-quotes" data-demo-panel="quotes" role="tabpanel">
-            <!-- @demo:quotes -->
+            <div class="quotes-app">
+              <div class="experts-topbar">
+                <div>
+                  <p class="feas-title">Quotation Review</p>
+                  <p class="feas-sub"><span class="status-dot"></span>Three manufacturing quotes for the prototype run, scored on your priorities</p>
+                </div>
+                <span class="syn-tag"><i data-lucide="info"></i>Fictional quotes, synthetic data</span>
+              </div>
+
+              <div class="quotes-weights" id="quotes-weights">
+                <span class="quotes-weights-label"><i data-lucide="scale"></i>Weighted scoring model</span>
+                <span class="chip active">Quality 40%</span>
+                <span class="chip active">Lead time 30%</span>
+                <span class="chip active">Cost 30%</span>
+                <span class="quotes-weights-note">Best match wins, not the lowest price</span>
+              </div>
+
+              <div class="quotes-grid" id="quotes-grid"></div>
+
+              <div class="quotes-table-wrap">
+                <p class="quotes-table-title">Side-by-side breakdown</p>
+                <table class="bom-table quotes-table">
+                  <thead>
+                    <tr>
+                      <th>Quote</th>
+                      <th class="bom-num">Prototype</th>
+                      <th class="bom-num">Shipping</th>
+                      <th class="bom-num">Total</th>
+                      <th class="bom-num">Lead time</th>
+                      <th class="bom-num">MOQ</th>
+                      <th class="bom-num">Quality</th>
+                      <th class="bom-num">Weighted score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quotes-tbody"></tbody>
+                </table>
+              </div>
+
+              <p class="synthetic-note">Quotes are illustrative responses from fictional factories, in USD for a single prototype unit.</p>
+            </div>
           </div>
           <div class="demo-panel" id="demo-dashboard" data-demo-panel="dashboard" role="tabpanel">
             <!-- @demo:dashboard -->

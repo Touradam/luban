@@ -347,6 +347,12 @@
     });
   }
 
+  /* ---------- Cross-demo API (used by quotations) ---------- */
+  LuBan.openFactoryProfile = function (id) {
+    var f = factoryById(id);
+    if (f) openProfile(f);
+  };
+
   /* ---------- Lazy init ---------- */
   LuBan.demoInit.manufacturers = function () {
     renderChips();

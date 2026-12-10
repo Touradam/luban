@@ -1124,3 +1124,99 @@
 @media (max-width: 860px) {
   .bom-stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ============================================================
+   DEMO G: QUOTATION REVIEW
+   ============================================================ */
+.quotes-app {
+  height: clamp(520px, calc(100vh - 340px), 760px);
+  min-height: 500px;
+  overflow-y: auto;
+  padding: 20px 22px 22px;
+  display: flex; flex-direction: column; gap: 15px;
+}
+.quotes-weights {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+}
+.quotes-weights-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.84rem; font-weight: 600;
+  margin-right: 4px;
+}
+.quotes-weights-label .lucide { width: 15px; height: 15px; color: var(--accent); }
+.quotes-weights .chip { cursor: default; }
+.quotes-weights-note { margin-left: auto; font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+
+/* ---- Cards ---- */
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 13px;
+}
+.quote-card {
+  display: flex; flex-direction: column; gap: 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px 17px;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.25s var(--ease);
+}
+.quote-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.quote-card.best { border-color: var(--accent-2-line); box-shadow: 0 0 0 1px var(--accent-2-soft), 0 12px 34px rgba(0, 0, 0, 0.35); }
+.quote-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.quote-head { display: flex; align-items: flex-start; gap: 10px; }
+.quote-head-meta { flex: 1; min-width: 0; }
+.quote-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); }
+.quote-factory { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+.quote-best { flex: none; }
+.quote-best .lucide { width: 11px; height: 11px; }
+.quote-price strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--accent-strong); }
+.quote-price span { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 1px; }
+.quote-stats { display: flex; flex-direction: column; gap: 6px; }
+.quote-stat { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+.quote-stat .lucide { width: 14px; height: 14px; color: var(--accent); flex: none; }
+.quote-stat-label { color: var(--text-muted); flex: 1; }
+.quote-stat strong { font-weight: 600; }
+.quote-score-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.72rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 6px;
+}
+.quote-score-head strong { font-family: var(--font-display); font-size: 1.05rem; color: var(--accent-strong); }
+.quote-breakdown {
+  display: flex; flex-direction: column; gap: 4px;
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 10px;
+}
+.quote-brk-row { display: flex; align-items: baseline; gap: 8px; font-size: 0.74rem; }
+.quote-brk-row span { color: var(--text-secondary); }
+.quote-brk-row em { flex: 1; color: var(--text-muted); font-style: normal; font-size: 0.68rem; text-align: right; }
+.quote-brk-row strong { font-weight: 600; color: var(--accent-strong); min-width: 42px; text-align: right; }
+.quote-notes { font-size: 0.76rem; color: var(--text-muted); font-style: italic; line-height: 1.5; }
+.quote-foot { display: flex; gap: 8px; margin-top: auto; }
+.quote-foot .btn-primary { flex: 1; justify-content: center; }
+
+/* ---- Table ---- */
+.quotes-table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  padding-top: 4px;
+}
+.quotes-table-title {
+  font-family: var(--font-display);
+  font-size: 0.86rem; font-weight: 600;
+  padding: 10px 14px 2px;
+}
+.quotes-table .quote-score-cell { font-weight: 600; color: var(--accent-strong); }
+.quotes-table .quote-score-cell .badge { margin-left: 7px; padding: 2px 6px; }
+.quotes-table .quote-score-cell .badge .lucide { width: 11px; height: 11px; }
+.quote-best-row { background: rgba(67, 181, 160, 0.05); }
+.quote-best-row td:first-child { box-shadow: inset 3px 0 0 var(--accent-2); }
