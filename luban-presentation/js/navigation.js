@@ -198,7 +198,8 @@
     }
     try { localStorage.setItem("luban-mode", mode); } catch (e) { /* ignore */ }
     updateProgress();
-    writeHash();
+    /* On initial load (instant) keep the incoming deep-link hash intact. */
+    if (!instant) writeHash();
   }
 
   function applyMode() {
