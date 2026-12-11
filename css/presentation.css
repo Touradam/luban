@@ -490,7 +490,84 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 }
 
 /* ============================================================
-   PART 8: SECTION 07 - BUSINESS MODEL
+   PART 8A: SECTION 07 - TARGET CUSTOMERS
+   ============================================================ */
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.seg-grid .audience-name { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+.mkt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.mkt-card { padding: 22px; }
+.mkt-card .card-title .lucide { width: 17px; height: 17px; color: var(--accent-strong); }
+.mkt-cities { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.mkt-channels { margin: 12px 0; }
+
+.targets-card { padding: 22px; }
+.targets-card .card-title .lucide { width: 17px; height: 17px; color: var(--accent-strong); }
+.targets-card .stat-row { margin-top: 16px; }
+
+@media (max-width: 900px) {
+  .mkt-cols { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PART 8B: SECTION 08 - MANUFACTURING STRATEGY
+   ============================================================ */
+.region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.region-card { padding: 22px; }
+.region-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.region-head .card-title { margin: 0; }
+.region-head .card-title .lucide { width: 17px; height: 17px; color: var(--accent-strong); }
+.region-city { padding: 11px 0; border-top: 1px dashed var(--border-soft); }
+.region-city:first-of-type { border-top: 0; padding-top: 0; }
+.region-city-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem; font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+.region-city-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; margin: 0; }
+
+.mfg-cats-card { padding: 22px; margin-bottom: 18px; }
+.mfg-cats-card .card-title .lucide { width: 17px; height: 17px; color: var(--accent-strong); }
+.mfg-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.tier-card { padding: 18px 19px; }
+.tier-card .card-title { font-size: 0.92rem; }
+.tier-card .card-title .lucide { width: 16px; height: 16px; color: var(--accent-strong); }
+
+.mfg-cols { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: start; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.data-table th {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 600;
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.data-table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+.data-table td:first-child { color: var(--text-primary); font-weight: 500; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .num, .data-table td.num { color: var(--accent-strong); }
+
+@media (max-width: 900px) {
+  .region-grid, .tier-grid, .mfg-cols { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PART 8: SECTION 09 - BUSINESS MODEL
    ============================================================ */
 .biz-streams {
   display: grid;
