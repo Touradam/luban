@@ -805,7 +805,24 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 .road-goal .lucide { width: 14px; height: 14px; flex: none; margin-top: 2px; }
 
 /* ============================================================
-   PART 11: SECTION 10 - VISION
+   PART 10B: SECTION 15 - EXECUTION
+   ============================================================ */
+.exec-objective {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin: 18px 0;
+  padding: 16px 20px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+.exec-objective .lucide { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-strong); }
+.exec-objective strong { color: var(--accent-strong); }
+
+/* ============================================================
+   PART 11: SECTION 16 - VISION
    ============================================================ */
 .vision-journey {
   position: relative;
