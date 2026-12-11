@@ -645,7 +645,41 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 .biz-chart .synthetic-note { margin-top: 10px; }
 
 /* ============================================================
-   PART 9: SECTION 08 - COMPETITIVE POSITIONING
+   PART 9A: SECTION 12 - FOUNDING TEAM
+   ============================================================ */
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.team-card { padding: 26px; }
+.team-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.team-head h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.team-desc { font-size: 0.88rem; margin-bottom: 16px; }
+.team-group { padding: 11px 0; border-top: 1px dashed var(--border-soft); }
+.team-group-title {
+  display: flex; align-items: center; gap: 9px;
+  font-family: var(--font-display);
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+.team-group-title .lucide { width: 15px; height: 15px; color: var(--accent-strong); }
+.team-group-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; margin: 0; }
+.team-note {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-s);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PART 9: SECTION 13 - COMPETITIVE POSITIONING
    ============================================================ */
 .comp-wrap {
   background: var(--bg-card);
