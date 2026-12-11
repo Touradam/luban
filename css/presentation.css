@@ -645,6 +645,17 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 .biz-chart .synthetic-note { margin-top: 10px; }
 
 /* ============================================================
+   PART 9A: SECTION 11 - TECHNOLOGY DEVELOPMENT
+   ============================================================ */
+.tech-principles { margin-top: 18px; }
+.principles-grid { columns: 2; column-gap: 34px; }
+.principles-grid li { break-inside: avoid; }
+
+@media (max-width: 720px) {
+  .principles-grid { columns: 1; }
+}
+
+/* ============================================================
    PART 9A: SECTION 12 - FOUNDING TEAM
    ============================================================ */
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
