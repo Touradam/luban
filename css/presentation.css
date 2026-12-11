@@ -569,6 +569,36 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 /* ============================================================
    PART 8: SECTION 09 - BUSINESS MODEL
    ============================================================ */
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; align-items: stretch; }
+.pkg-card { display: flex; flex-direction: column; padding: 24px; }
+.pkg-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.pkg-flagship { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pkg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.pkg-icon {
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+}
+.pkg-icon .lucide { width: 19px; height: 19px; color: var(--accent-strong); }
+.pkg-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--accent-strong);
+  margin: 0 0 4px;
+}
+.pkg-note { font-size: 0.73rem; color: var(--text-muted); margin: 0 0 12px; }
+.pkg-desc { font-size: 0.85rem; margin-bottom: 16px; }
+.pkg-card .pathway-feats { margin-bottom: 0; }
+
+.biz-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+.milestone-list { margin: 12px 0 14px; }
+
+@media (max-width: 1020px) {
+  .pkg-grid, .biz-cols { grid-template-columns: 1fr; }
+}
+
 .biz-streams {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

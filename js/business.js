@@ -30,8 +30,8 @@
         labels: quarters,
         datasets: [
           {
-            label: "Recurring (subscriptions, team plans)",
-            data: [8, 15, 26, 40, 62, 92, 130, 178, 240, 315, 405, 520],
+            label: "Project services (development, prototyping, coordination)",
+            data: [20, 38, 60, 90, 130, 180, 240, 310, 395, 490, 600, 725],
             borderColor: "#D6A85F",
             borderWidth: 2,
             tension: 0.35,
@@ -42,8 +42,8 @@
             pointBackgroundColor: "#E9C98D"
           },
           {
-            label: "Transactional (marketplace, manufacturing)",
-            data: [5, 12, 22, 38, 60, 90, 128, 175, 232, 300, 385, 490],
+            label: "Platform and recurring (subscriptions, enterprise)",
+            data: [2, 5, 10, 18, 30, 48, 75, 112, 165, 235, 330, 455],
             borderColor: "#43B5A0",
             borderWidth: 2,
             tension: 0.35,

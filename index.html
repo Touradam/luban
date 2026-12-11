@@ -1133,53 +1133,90 @@
     <div class="section-inner">
       <header class="section-head reveal">
         <p class="kicker">09 / Business Model</p>
-        <h2>Many Streams. <span class="accent">One Platform.</span></h2>
-        <p class="lead">Lu Ban earns at every step of the product journey, and each stream reinforces the others: more projects attract more experts and factories, which makes the platform more valuable for the next innovator.</p>
+        <h2>Services First. <span class="accent">Platform Next.</span></h2>
+        <p class="lead">Lu Ban begins as a managed service business supported by internal technology. Customers pay Lu Ban to coordinate engineering, sourcing, manufacturing and delivery, and every project builds the supplier intelligence and operational knowledge that becomes the platform.</p>
       </header>
 
-      <div class="biz-streams">
-        <article class="biz-stream reveal">
-          <span class="biz-stream-icon"><i data-lucide="repeat"></i></span>
-          <p class="biz-stream-name">Project Subscriptions</p>
-          <p class="biz-stream-desc">Tiered monthly plans, from a free explorer tier to full professional copilots.</p>
-          <div class="biz-stream-tags"><span class="tag">Recurring</span><span class="badge badge-teal">Launch</span></div>
+      <div class="pkg-grid">
+        <article class="card pkg-card reveal">
+          <div class="pkg-head">
+            <span class="pkg-icon"><i data-lucide="factory"></i></span>
+            <span class="badge badge-muted">Package A</span>
+          </div>
+          <h3>Manufacturing Only</h3>
+          <p class="pkg-price mono">$149 to $399</p>
+          <p class="pkg-note">Service fee. Production, shipping and third-party costs additional.</p>
+          <p class="pkg-desc">For customers who already have designs and need help finding and coordinating manufacturers.</p>
+          <ul class="pathway-feats">
+            <li>File review and manufacturing feasibility</li>
+            <li>Manufacturer matching and RFQ coordination</li>
+            <li>Quotation comparison</li>
+            <li>Production coordination and delivery management</li>
+          </ul>
         </article>
-        <article class="biz-stream reveal reveal-d1">
-          <span class="biz-stream-icon"><i data-lucide="users"></i></span>
-          <p class="biz-stream-name">Expert Marketplace</p>
-          <p class="biz-stream-desc">A service commission on each engagement between innovators and verified specialists.</p>
-          <div class="biz-stream-tags"><span class="tag">Per engagement</span><span class="badge badge-teal">Launch</span></div>
+
+        <article class="card pkg-card pkg-flagship reveal reveal-d1">
+          <div class="pkg-head">
+            <span class="pkg-icon"><i data-lucide="drafting-compass"></i></span>
+            <span class="badge badge-gold">Flagship, Package B</span>
+          </div>
+          <h3>Design and Prototype</h3>
+          <p class="pkg-price mono">$999 to $4,999</p>
+          <p class="pkg-note">Per project, based on complexity, materials and iterations.</p>
+          <p class="pkg-desc">The core market-entry service: from idea or concept to an engineered, quoted and manufactured prototype.</p>
+          <ul class="pathway-feats">
+            <li>Product requirements and feasibility assessment</li>
+            <li>Engineering coordination and CAD design</li>
+            <li>BOM preparation and manufacturing quotations</li>
+            <li>Prototype and quality inspection coordination</li>
+          </ul>
         </article>
-        <article class="biz-stream reveal reveal-d2">
-          <span class="biz-stream-icon"><i data-lucide="factory"></i></span>
-          <p class="biz-stream-name">Manufacturing Margin</p>
-          <p class="biz-stream-desc">A transparent coordination margin on production placed with partner factories.</p>
-          <div class="biz-stream-tags"><span class="tag">Per order</span><span class="badge badge-teal">Launch</span></div>
+
+        <article class="card pkg-card reveal reveal-d2">
+          <div class="pkg-head">
+            <span class="pkg-icon"><i data-lucide="flask-conical"></i></span>
+            <span class="badge badge-muted">Package C</span>
+          </div>
+          <h3>Full R&amp;D</h3>
+          <p class="pkg-price mono">$5,000+</p>
+          <p class="pkg-note">Custom quotation.</p>
+          <p class="pkg-desc">For complex projects requiring multidisciplinary engineering and product development.</p>
+          <ul class="pathway-feats">
+            <li>Product architecture, mechanical and electrical design</li>
+            <li>Embedded systems and advanced CAD</li>
+            <li>Simulations and technical documentation</li>
+            <li>Prototype iterations and manufacturing preparation</li>
+          </ul>
         </article>
-        <article class="biz-stream reveal">
-          <span class="biz-stream-icon"><i data-lucide="package"></i></span>
-          <p class="biz-stream-name">Component Sourcing</p>
-          <p class="biz-stream-desc">Procurement fees for BOM components bought through the platform supply desk.</p>
-          <div class="biz-stream-tags"><span class="tag">Per order</span><span class="badge badge-muted">Phase 2</span></div>
-        </article>
-        <article class="biz-stream reveal reveal-d1">
-          <span class="biz-stream-icon"><i data-lucide="sparkles"></i></span>
-          <p class="biz-stream-name">Premium AI Features</p>
-          <p class="biz-stream-desc">Advanced simulation, compliance checks and optimization credits beyond the included tier.</p>
-          <div class="biz-stream-tags"><span class="tag">Usage based</span><span class="badge badge-muted">Phase 2</span></div>
-        </article>
-        <article class="biz-stream reveal reveal-d2">
-          <span class="biz-stream-icon"><i data-lucide="briefcase"></i></span>
-          <p class="biz-stream-name">Enterprise Team Plans</p>
-          <p class="biz-stream-desc">Multi-seat workspaces, portfolio dashboards and priority sourcing for company teams.</p>
-          <div class="biz-stream-tags"><span class="tag">Recurring</span><span class="badge badge-muted">Phase 3</span></div>
-        </article>
-        <article class="biz-stream reveal reveal-d3">
-          <span class="biz-stream-icon"><i data-lucide="shield-check"></i></span>
-          <p class="biz-stream-name">Certification Services</p>
-          <p class="biz-stream-desc">Quality inspections and product certification arranged with partner laboratories.</p>
-          <div class="biz-stream-tags"><span class="tag">Per service</span><span class="badge badge-muted">Phase 3</span></div>
-        </article>
+      </div>
+
+      <div class="biz-cols">
+        <div class="card mkt-card reveal">
+          <p class="card-title"><i data-lucide="wallet"></i>Payment structure</p>
+          <p class="card-sub">Milestone payments keep projects funded without Lu Ban financing customer production from its own operating cash.</p>
+          <ol class="pathway-steps milestone-list">
+            <li>Initial assessment and project deposit</li>
+            <li>Engineering milestone payment</li>
+            <li>Design approval and manufacturing deposit</li>
+            <li>Production milestone</li>
+            <li>Final inspection and delivery payment</li>
+          </ol>
+          <p class="card-sub">Exact structure aligns with project scope, customer protection, supplier payment terms and contract requirements.</p>
+        </div>
+        <div class="card mkt-card reveal reveal-d1">
+          <p class="card-title"><i data-lucide="trending-up"></i>Future revenue streams</p>
+          <p class="card-sub">Introduced as the company and platform develop.</p>
+          <ul class="eco-caps mkt-channels">
+            <li>Engineering project management and coordination fees</li>
+            <li>Product development retainers and enterprise accounts</li>
+            <li>Repeat-production coordination</li>
+            <li>Subscription access to advanced AI tools</li>
+            <li>Premium supplier intelligence</li>
+            <li>Expert marketplace commissions</li>
+            <li>Software licensing and API access</li>
+          </ul>
+          <p class="card-sub">The initial focus stays on project-based revenue, not monetizing every future platform capability.</p>
+        </div>
       </div>
 
       <div class="biz-chart reveal">
