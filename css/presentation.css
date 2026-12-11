@@ -880,6 +880,40 @@ body.mode-presentation .section:nth-of-type(even) { background: var(--bg-seconda
 .audience-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
 .audience-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
 .vision-close { text-align: center; padding: 12px 0 6px; }
+.vision-team {
+  max-width: 720px;
+  margin: 0 auto 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.adv-block { margin: 0 0 34px; }
+.adv-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 14px;
+}
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.adv-item {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+.adv-item .lucide { width: 17px; height: 17px; flex: none; color: var(--accent-strong); }
 .vision-wordmark {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 6vw, 4.2rem);
